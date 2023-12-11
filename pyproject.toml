@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "aleria-ai"
+version = "0.1.0"
+description = ""
+authors = ["timothy <git@timothyklim.com>"]
+readme = "README.md"
+packages = [{include = "aleria"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+llama-index = "^0.9.13"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
