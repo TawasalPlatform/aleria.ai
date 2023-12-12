@@ -4,6 +4,8 @@ import logging
 import sys
 import time
 
+from pathlib import Path
+
 from llama_index import (
     SimpleDirectoryReader,
     VectorStoreIndex,
@@ -17,6 +19,8 @@ from llama_index.llms.llama_utils import (
     completion_to_prompt,
 )
 from llama_index.embeddings import HuggingFaceEmbedding
+from llama_hub.file.pymu_pdf.base import PyMuPDFReader
+
 from transformers import AutoTokenizer
 
 logging.basicConfig(stream=sys.stdout, level=logging.DEBUG)
@@ -40,8 +44,9 @@ llm = LlamaCPP(
     completion_to_prompt=completion_to_prompt,
     verbose=True,
 )
+
 set_global_tokenizer(
-    AutoTokenizer.from_pretrained("NousResearch/Llama-2-7b-chat-hf").encode
+    AutoTokenizer.from_pretrained("NousResearch/Llama-2-7b-chat-hf", trust_remote_code=True).encode
 )
 
 embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")

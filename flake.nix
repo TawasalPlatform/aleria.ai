@@ -27,9 +27,8 @@
           nativeBuildInputs = [ cmake pkg-config ninja ];
           buildInputs = [ just python3 poetry ninja cudatoolkit_joined ];
 
-          LD_LIBRARY_PATH = "${stdenv.cc.cc.lib}/lib:${linuxPackages_latest.nvidia_x11}/lib";
+          LD_LIBRARY_PATH = lib.makeLibraryPath [ gcc12Stdenv.cc.cc glibc linuxPackages_latest.nvidia_x11 ];
           CUDA_PATH = cudatoolkit_joined;
-          TOKENIZERS_PARALLELISM = false;
 
           EXTRA_LDFLAGS = "-L/lib -L${linuxPackages_latest.nvidia_x11}/lib";
           EXTRA_CCFLAGS = "-I/usr/include";
