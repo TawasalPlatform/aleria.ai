@@ -9,7 +9,9 @@ packages = [{include = "aleria"}]
 [tool.poetry.dependencies]
 python = "^3.11"
 llama-index = "^0.9.13"
-
+llama-cpp-python = "^0.2.20"
+transformers = "^4.36.0"
+torch = "^2.1.1"
 
 [build-system]
 requires = ["poetry-core"]
