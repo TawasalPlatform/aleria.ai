@@ -18,18 +18,21 @@
           paths = [
             cudaPackages.cudatoolkit.lib
             cudaPackages.cudatoolkit.out
-          ] ++ lib.optionals (lib.versionOlder cudaPackages.cudatoolkit.version "11") [
-            # for some reason some of the required libs are in the targets/x86_64-linux
-            # directory; not sure why but this works around it
-            "${cudaPackages.cudatoolkit}/targets/${stdenv.system}"
           ];
         };
+        stdenv = pkgs.gcc11Stdenv;
       in
       rec {
-        devShell = with pkgs; mkShell {
+        devShell = with pkgs; mkShell.override { inherit stdenv; } {
           nativeBuildInputs = [ cmake pkg-config ninja ];
           buildInputs = [ just python3 poetry ninja cudatoolkit_joined ];
-          LD_LIBRARY_PATH = "${stdenv.cc.cc.lib}/lib";
+
+          LD_LIBRARY_PATH = "${stdenv.cc.cc.lib}/lib:${linuxPackages_latest.nvidia_x11}/lib";
+          CUDA_PATH = cudatoolkit_joined;
+          TOKENIZERS_PARALLELISM = false;
+
+          EXTRA_LDFLAGS = "-L/lib -L${linuxPackages_latest.nvidia_x11}/lib";
+          EXTRA_CCFLAGS = "-I/usr/include";
         };
         formatter = nixpkgs.legacyPackages.${system}.nixpkgs-fmt;
       });
