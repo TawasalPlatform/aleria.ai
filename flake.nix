@@ -16,8 +16,8 @@
         cudatoolkit_joined = with pkgs; symlinkJoin {
           name = "${cudaPackages.cudatoolkit.name}-merged";
           paths = [
-            cudaPackages.cudatoolkit.lib
-            cudaPackages.cudatoolkit.out
+            cudaPackages_12_2.cudatoolkit.lib
+            cudaPackages_12_2.cudatoolkit.out
           ];
         };
         stdenv = pkgs.gcc11Stdenv;
@@ -27,11 +27,12 @@
           nativeBuildInputs = [ cmake pkg-config ninja ];
           buildInputs = [ just python3 poetry ninja cudatoolkit_joined llama-cpp ];
 
-          LD_LIBRARY_PATH = lib.makeLibraryPath [ gcc12Stdenv.cc.cc glibc linuxPackages_latest.nvidia_x11 ];
+          LD_LIBRARY_PATH = lib.makeLibraryPath [ gcc12Stdenv.cc.cc glibc ];
           CUDA_PATH = cudatoolkit_joined;
 
-          EXTRA_LDFLAGS = "-L/lib -L${linuxPackages_latest.nvidia_x11}/lib";
-          EXTRA_CCFLAGS = "-I/usr/include";
+          TRITON_PTXAS_PATH="${cudatoolkit_joined}/bin/ptxas";
+
+          OPENAI_API_KEY = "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";
         };
         formatter = nixpkgs.legacyPackages.${system}.nixpkgs-fmt;
       });

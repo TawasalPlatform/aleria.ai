@@ -16,6 +16,11 @@ llama-hub = "^0.0.56.post1"
 ctransformers = {extras = ["cuda"], version = "^0.2.27"}
 pymupdf = "^1.23.7"
 pypdf = "^3.17.2"
+bitsandbytes = "^0.41.3.post2"
+accelerate = "^0.25.0"
+scipy = "^1.11.4"
+chromadb = "^0.4.18"
+qdrant-client = "^1.7.0"
 
 [build-system]
 requires = ["poetry-core"]

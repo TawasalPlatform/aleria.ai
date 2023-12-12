@@ -1,2 +1,4 @@
 .direnv/
+chroma_db/
+embed_cache/
 models/
