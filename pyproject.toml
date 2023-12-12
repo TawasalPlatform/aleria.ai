@@ -9,10 +9,13 @@ packages = [{include = "aleria"}]
 [tool.poetry.dependencies]
 python = ">=3.11,<3.12"
 llama-index = "^0.9.13"
-llama-cpp-python = "^0.2.20"
+llama-cpp-python = "^0.2.22"
 transformers = "^4.36.0"
 torch = "^2.1.1"
 llama-hub = "^0.0.56.post1"
+ctransformers = {extras = ["cuda"], version = "^0.2.27"}
+pymupdf = "^1.23.7"
+pypdf = "^3.17.2"
 
 [build-system]
 requires = ["poetry-core"]

@@ -25,7 +25,7 @@
       rec {
         devShell = with pkgs; mkShell.override { inherit stdenv; } {
           nativeBuildInputs = [ cmake pkg-config ninja ];
-          buildInputs = [ just python3 poetry ninja cudatoolkit_joined ];
+          buildInputs = [ just python3 poetry ninja cudatoolkit_joined llama-cpp ];
 
           LD_LIBRARY_PATH = lib.makeLibraryPath [ gcc12Stdenv.cc.cc glibc linuxPackages_latest.nvidia_x11 ];
           CUDA_PATH = cudatoolkit_joined;
